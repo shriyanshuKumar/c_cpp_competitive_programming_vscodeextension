@@ -1,0 +1,116 @@
+{
+  "name": "cp-runner",
+  "displayName": "CP Runner - Split Layout & Auto-Run",
+  "description": "Competitive Programming live 3-pane split layout (Code | Input | Output), auto-save runner for C/C++/Python/JS, timeout protection, and lightweight IntelliSense.",
+  "version": "1.0.0",
+  "publisher": "shriyanshu",
+  "author": {
+    "name": "Shriyanshu Kumar Chaudhary"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shriyanshuKumar/cp-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shriyanshuKumar/cp-runner/issues"
+  },
+  "homepage": "https://github.com/shriyanshuKumar/cp-runner#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "competitive programming",
+    "cpp",
+    "c",
+    "python",
+    "code runner",
+    "split view",
+    "input output"
+  ],
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:python",
+    "onLanguage:javascript"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cp-runner.setupLayout",
+        "title": "CP Runner: Setup Split Layout (Code | Input | Output)",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "cp-runner.runCode",
+        "title": "CP Runner: Run Code (Input -> Output)",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cp-runner.runCode",
+          "when": "resourceExtname == .cpp || resourceExtname == .c || resourceExtname == .py || resourceExtname == .js",
+          "group": "navigation@1"
+        },
+        {
+          "command": "cp-runner.setupLayout",
+          "when": "resourceExtname == .cpp || resourceExtname == .c || resourceExtname == .py || resourceExtname == .js",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cp-runner.runCode",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "cp-runner.setupLayout",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "CP Runner",
+      "properties": {
+        "cp-runner.timeoutMs": {
+          "type": "number",
+          "default": 5000,
+          "description": "Maximum execution time in milliseconds before terminating (prevents infinite loops / TLE)."
+        },
+        "cp-runner.cppFlags": {
+          "type": "string",
+          "default": "-std=c++17 -O2",
+          "description": "Compiler flags passed to g++ when compiling C++ files."
+        },
+        "cp-runner.cFlags": {
+          "type": "string",
+          "default": "-O2",
+          "description": "Compiler flags passed to gcc when compiling C files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
